@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier</title>
+    <style>
+        /* Ajout de styles de base pour voir le calendrier s'afficher */
+        table {
+             border-collapse: collapse; 
+             margin-top: 20px; 
+            }
+        td { 
+            border: 1px solid #000; 
+            padding: 10px; 
+            text-align: center; 
+            width: 30px; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Correction : Changement de class en id pour correspondre au JavaScript -->
+    <table id="calendar"></table>
+
+    <script>
+        function getDaysInMonth(month, year) {
+            return new Date(year, month, 0).getDate();
+        }
+
+        function createCalendar(month, year) {
+            // Correction : querySelector avec la bonne majuscule
+            const calendar = document.querySelector("#calendar");
+            calendar.innerHTML = '';
+            
+            let date = 1;
+            const daysInMonth = getDaysInMonth(month + 1, year);
+            
+            // Premier jour de la semaine (0 = Dimanche, 1 = Lundi, etc.)
+            const firstDayIndex = new Date(year, month, 1).getDay();
+
+            for (let i = 0; i < 6; i++) {
+                let week = document.createElement('tr');
+                
+                for (let j = 0; j < 7; j++) {                    
+                    // Remplissage des cases vides avant le 1er jour du mois ou après la fin du mois
+                    if ((i === 0 && j < firstDayIndex) || date > daysInMonth) {
+                        let day = document.createElement('td');
+                        week.appendChild(day);
+                    } else {
+                        let day = document.createElement('td');
+                        day.textContent = date;
+                        week.appendChild(day);
+                        date++;
+                    }
+                }
+                calendar.appendChild(week);
+                
+                // Si tous les jours sont placés, on arrête de créer des lignes vides
+                if (date > daysInMonth) {
+                    break;
+                }
+            }
+        }
+
+        // Correction : "new Date()" avec une majuscule
+        const currentDate = new Date(); 
+        
+        // Correction : Appel correct des méthodes de l'objet Date
+        createCalendar(currentDate.getMonth(), currentDate.getFullYear());
+    </script>
+</body>
+</html>
